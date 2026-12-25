@@ -6,6 +6,7 @@ import http from "node:http";
 import { readFileSync, existsSync, statSync, mkdtempSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { pathToFileURL } from "node:url";
 
 const ROOT = process.cwd();
 const PORT = Number(process.env.PORT) || 8099;
@@ -121,6 +122,16 @@ check("?name=: hostile markup shows as literal text, never parsed", await p4.eva
   return sub.textContent.includes(name) && sub.querySelector("img") === null;
 }, HOSTILE_NAME));
 await p4.context().close();
+
+// -- opened from disk, as the README says: app.js must load beside index.html, not
+// from the site's root (#35)
+const p5 = await browser.newContext().then((c) => c.newPage());
+hook(p5);
+await p5.goto(pathToFileURL(join(ROOT, "index.html")).href, { waitUntil: "load", timeout: 30000 });
+await p5.setInputFiles("#fileInput", FIXTURE_DOCX);
+check("opened from disk: a chosen file is shown", await p5.waitForFunction(() =>
+  document.body.classList.contains("viewing"), null, { timeout: 10000 }).then(() => true, () => false));
+await p5.context().close();
 
 // -- fresh context with dark system scheme: must default dark
 const ctx2 = await browser.newContext({ colorScheme: "dark" });
