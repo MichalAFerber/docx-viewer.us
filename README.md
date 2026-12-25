@@ -42,8 +42,9 @@ LibreOffice and use *Save As → .docx*): `.doc` `.dot` `.rtf` `.odt`
 
 ## Quick start
 
-**Just open it.** Download [`index.html`](index.html), double-click it — no
-server, no build, no internet needed.
+**Just open it.** Download this repository (**Code → Download ZIP**), unzip it, and
+double-click `index.html` — no server, no build, no internet needed. Keep `app.js`
+beside `index.html`; the page needs both. Or serve the folder:
 
 ```sh
 python3 -m http.server 8080   # then open http://localhost:8080
@@ -58,8 +59,8 @@ domain **docx-viewer.us** under the project's Custom domains tab.
 
 ## How it works
 
-Everything is in [`index.html`](index.html) — app logic plus two inline libraries,
-so rendering works offline:
+The app logic is in [`app.js`](app.js), and [`index.html`](index.html) carries the page
+and two inline libraries, so rendering works offline:
 
 - [**docx-preview**](https://github.com/VolodymyrBaydalka/docxjs) `v0.3.3`
   (Apache-2.0) — renders Office Open XML (`.docx`) into HTML.
